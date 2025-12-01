@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test tímového komunikačného jazyka (5 jazykov lásky)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .question legend {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    button[type="submit"] {
+      background: #2563eb;
+      color: white;
+    }
+    button[type="reset"] {
+      background: #e5e7eb;
+      margin-left: 8px;
+    }
+    #result {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #2563eb;
+      background: #eff6ff;
+    }
+    .small {
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    ul {
+      margin-top: 4px;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Test tímového komunikačného jazyka</h1>
+  <p class="small">
+    Inšpirované konceptom <strong>5 jazykov lásky</strong>, upravené pre prostredie 
+    <strong>tímovej práce a spolupráce</strong>. Test nie je oficiálny dotazník z knihy, 
+    ale slúži ako jednoduchá pomôcka na sebareflexiu pre naše školenie.
+  </p>
+
+  <p>
+    Pri každej otázke si vyber možnosť, ktorá ti je <strong>najbližšia v kontexte práce v tíme</strong>. 
+    Nerieš to príliš dlho – choď podľa prvej intuície. Vyplnenie zaberie približne 
+    <strong>2 minúty</strong>.
+  </p>
+
+  <form id="loveLanguagesForm">
+    <!-- 10 otázok, každá má 5 možností (5 jazykov) – zamerané na tím -->
+
+    <div class="question">
+      <fieldset>
+        <legend>1. Predstav si, že pracuješ s tímom na náročnom projekte. Čo ti najviac pomôže cítiť sa dobre?</legend>
+        <label><input type="radio" name="q1" value="words" required> Kolegovia alebo vedúci povedia, že si odvádzam dobrú prácu.</label>
+        <label><input type="radio" name="q1" value="time"> Môžeme si v tíme sadnúť a v pokoji veci prebrať.</label>
+        <label><input type="radio" name="q1" value="gifts"> Niekto ma prekvapí drobnosťou (káva, sladkosť, vďakový lístok).</label>
+        <label><input type="radio" name="q1" value="service"> Niekto mi prakticky pomôže s úlohou, keď vidí, že nestíham.</label>
+        <label><input type="radio" name="q1" value="touch"> Prirodzené prejavy blízkosti (podanie ruky, potľapkanie po pleci).</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>2. Keď chce tím oceniť tvoju prácu, čo by ti bolo najpríjemnejšie?</legend>
+        <label><input type="radio" name="q2" value="words" required> Jasne povedané „ďakujem“ a konkrétna pochvala.</label>
+        <label><input type="radio" name="q2" value="time"> Spoločné posedenie/stretnutie, kde si o projekte pokecáme.</label>
+        <label><input type="radio" name="q2" value="gifts"> Malé gesto – napr. pozvanie na kávu alebo drobný darček.</label>
+        <label><input type="radio" name="q2" value="service"> Keď mi niekto uľahčí prácu (prevezme časť úlohy, vybaví niečo za mňa).</label>
+        <label><input type="radio" name="q2" value="touch"> Priateľské objatie / potľapkanie / fyzický kontakt v rámci hraníc.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>3. Čo ti v tíme najviac chýba, keď spolupráca nefunguje?</legend>
+        <label><input type="radio" name="q3" value="words" required> Otvorená slovná spätná väzba a pochvala.</label>
+        <label><input type="radio" name="q3" value="time"> Priestor sadnúť si spolu a normálne sa porozprávať.</label>
+        <label><input type="radio" name="q3" value="gifts"> Gestá, že si nás ako tím vážia (napr. malé prekvapenia).</label>
+        <label><input type="radio" name="q3" value="service"> Ochota si navzájom prakticky pomáhať.</label>
+        <label><input type="radio" name="q3" value="touch"> Priateľská, ľudská blízkosť – aby všetko nebolo len formálne.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>4. Čo ťa v tíme najviac zabolí alebo nahnevá?</legend>
+        <label><input type="radio" name="q4" value="words" required> Tvrdé, nespravodlivé alebo ironické komentáre na tvoju adresu.</label>
+        <label><input type="radio" name="q4" value="time"> Keď na teba nemajú čas, ignorujú ťa v diskusii.</label>
+        <label><input type="radio" name="q4" value="gifts"> Keď vedenie alebo tím úplne ignoruje úspechy a nedá najavo ocenenie.</label>
+        <label><input type="radio" name="q4" value="service"> Keď každý rieši len „svoje“ a nikto nepomôže, aj keď vidí, že to horí.</label>
+        <label><input type="radio" name="q4" value="touch"> Keď je atmosféra chladná, bez úsmevu, bez ľudskosti.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>5. Predstav si tímové stretnutie. Čo je pre teba kľúčové, aby si sa cítil/a dobre?</legend>
+        <label><input type="radio" name="q5" value="words" required> Že sa jasne pomenúvajú plusy, úspechy a tvoje prínosy.</label>
+        <label><input type="radio" name="q5" value="time"> Že na stretnutí je priestor normálne debatovať, nie len „odrapotať“ body.</label>
+        <label><input type="radio" name="q5" value="gifts"> Aj malé veci navyše – občerstvenie, príjemné prostredie, milé prekvapenie.</label>
+        <label><input type="radio" name="q5" value="service"> Jasné rozdelenie úloh a pomoc tam, kde niekto potrebuje podporu.</label>
+        <label><input type="radio" name="q5" value="touch"> Neformálna atmosféra, úsmevy, podanie ruky, „ťukanie si“ a podobne.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>6. Keď v tíme vznikne konflikt, čo ti najviac pomôže situáciu zvládnuť?</legend>
+        <label><input type="radio" name="q6" value="words" required> Úprimný rozhovor a ospravedlnenie povedané na rovinu.</label>
+        <label><input type="radio" name="q6" value="time"> Že si spolu sadneme na bok a v kľude to celé preberieme.</label>
+        <label><input type="radio" name="q6" value="gifts"> Keď druhý pridá malé gesto zmierenia (lístoček, pozvanie na kávu).</label>
+        <label><input type="radio" name="q6" value="service"> Keď druhý reálne zmení správanie a pomôže mi niečo napraviť.</label>
+        <label><input type="radio" name="q6" value="touch"> Priateľské gesto (podanie ruky, potľapkanie po pleci), cítiť, že je to úprimné.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>7. Keď si v novom tíme, čo ti najviac pomôže sa „zabývať“?</legend>
+        <label><input type="radio" name="q7" value="words" required> Keď ťa kolegovia slovne privítajú, dajú najavo, že sú radi, že si tam.</label>
+        <label><input type="radio" name="q7" value="time"> Keď s tebou niekto strávi čas, ukáže ti veci, porozpráva sa.</label>
+        <label><input type="radio" name="q7" value="gifts"> Keď dostaneš drobný welcome balíček alebo nejaké malé gesto na privítanie.</label>
+        <label><input type="radio" name="q7" value="service"> Keď ti niekto prakticky pomôže so začiatkom – vysvetlí systémy, postupy.</label>
+        <label><input type="radio" name="q7" value="touch"> Priateľské podanie ruky, úsmev, uvoľnená neverbálna komunikácia.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>8. Ako najčastejšie ty sám/sama podporuješ kolegov v tíme?</legend>
+        <label><input type="radio" name="q8" value="words" required> Chválim ich, povzbudzujem ich slovne, dávam im spätnú väzbu.</label>
+        <label><input type="radio" name="q8" value="time"> Trávim s nimi čas, pýtam sa, ako sa majú a ako sa im darí.</label>
+        <label><input type="radio" name="q8" value="gifts"> Sem-tam ich prekvapím kávou, sladkosťou, malým gestom.</label>
+        <label><input type="radio" name="q8" value="service"> Pomáham im s úlohami, keď vidím, že nestíhajú.</label>
+        <label><input type="radio" name="q8" value="touch"> Používam priateľské fyzické gestá (podanie ruky, potľapkanie, objatie).</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>9. V tíme sa cítiš najviac súčasťou, keď...</legend>
+        <label><input type="radio" name="q9" value="words" required> Ľudia hovoria, čo si na tebe cenia a pýtajú sa na tvoj názor.</label>
+        <label><input type="radio" name="q9" value="time"> Máte spoločné debaty, porady, teambuildingy, kde sa normálne rozprávate.</label>
+        <label><input type="radio" name="q9" value="gifts"> Občas si vymeníte drobnosti, niekto donesie koláče, kávu, atď.</label>
+        <label><input type="radio" name="q9" value="service"> Navzájom si pomáhate, zdieľate úlohy a nikto neostáva sám.</label>
+        <label><input type="radio" name="q9" value="touch"> Atmosféra je uvoľnená, prirodzený fyzický kontakt nie je tabu.</label>
+      </fieldset>
+    </div>
+
+    <div class="question">
+      <fieldset>
+        <legend>10. Keby si mal/a vybrať jednu vec, bez ktorej sa ti v tíme pracuje ťažko, čo by to bolo?</legend>
+        <label><input type="radio" name="q10" value="words" required> Otvorená, rešpektujúca komunikácia a pochvala.</label>
+        <label><input type="radio" name="q10" value="time"> Priestor na spoločný čas a rozhovor, nie len „úlohy“.</label>
+        <label><input type="radio" name="q10" value="gifts"> Gestá ocenenia – aspoň občasný signál, že si nás vážia.</label>
+        <label><input type="radio" name="q10" value="service"> Praktická pomoc a spolupráca, nie „každý sám za seba“.</label>
+        <label><input type="radio" name="q10" value="touch"> Ľudská, priateľská atmosféra, nie chladný odstup.</label>
+      </fieldset>
+    </div>
+
+    <div style="text-align:center; margin-top: 16px;">
+      <button type="submit">Zobraziť výsledok</button>
+      <button type="reset">Vymazať odpovede</button>
+    </div>
+  </form>
+
+  <div id="result" style="display:none;"></div>
+
+  <script>
+    const languageInfo = {
+      words: {
+        name: "Slová uistenia (v tíme)",
+        description: `
+          <p>Najviac na teba v tíme pôsobí, keď ľudia <strong>jasne a úprimne komunikujú slovami</strong> – pochvala, spätná väzba, uznanie.</p>
+          <p><strong>Ako sa ti dobre pracuje v tíme:</strong></p>
+          <ul>
+            <li>Keď ti kolegovia a vedúci dávajú konkrétnu spätnú väzbu, nie len ticho.</li>
+            <li>Keď sa pomenúvajú tvoje silné stránky a prínos pre tím.</li>
+            <li>Keď sa problémy riešia rozhovorom, nie pasívnou agresiou alebo mlčaním.</li>
+          </ul>
+        `
+      },
+      time: {
+        name: "Kvalitný čas (v tíme)",
+        description: `
+          <p>Najdôležitejšie je pre teba, keď s tebou tím <strong>trávi čas a venuje ti pozornosť</strong>. Potrebuješ priestor rozprávať sa, pýtať sa, zdieľať.</p>
+          <p><strong>Ako sa ti dobre pracuje v tíme:</strong></p>
+          <ul>
+            <li>Keď sú porady a stretnutia, kde je priestor na normálny rozhovor, nie len „odrážky“.</li>
+            <li>Keď si môžte s kolegami sadnúť a v pokoji prebrať, čo sa deje.</li>
+            <li>Keď máš možnosť 1:1 rozhovorov – napr. s vedúcim alebo kolegom.</li>
+          </ul>
+        `
+      },
+      gifts: {
+        name: "Gestá ocenenia / darčeky (v tíme)",
+        description: `
+          <p>Silno na teba pôsobia <strong>malé gestá a darčeky</strong>, cez ktoré cítiš, že si tím váži tvoju prácu a osobu.</p>
+          <p><strong>Ako sa ti dobre pracuje v tíme:</strong></p>
+          <ul>
+            <li>Keď sa občas objaví malé prekvapenie – káva, koláče, „ďakovačka“.</li>
+            <li>Keď vedenie alebo tím symbolicky ukáže, že vašu prácu vidí a oceňuje.</li>
+            <li>Keď sa v tíme zdieľajú drobnosti, ktoré robia deň príjemnejší.</li>
+          </ul>
+        `
+      },
+      service: {
+        name: "Skutky služby (v tíme)",
+        description: `
+          <p>Najviac si vážiš, keď ti ľudia <strong>prakticky pomôžu</strong> – niečo urobia, uľahčia ti prácu, podržia ťa, keď nestíhaš.</p>
+          <p><strong>Ako sa ti dobre pracuje v tíme:</strong></p>
+          <ul>
+            <li>Keď si v tíme navzájom pomáhate a úlohy nie sú len „každý sám za seba“.</li>
+            <li>Keď ti niekto sám od seba ponúkne pomoc, keď vidí, že to máš náročné.</li>
+            <li>Keď sa dohody plnia skutkami, nie len slovami.</li>
+          </ul>
+        `
+      },
+      touch: {
+        name: "Fyzický dotyk / ľudská blízkosť (v tíme)",
+        description: `
+          <p>Je pre teba dôležité, aby bola v tíme <strong>ľudská, priateľská atmosféra</strong>, kde je prirodzený aj jemný fyzický kontakt (podanie ruky, potľapkanie, objatie medzi blízkymi ľuďmi).</p>
+          <p><strong>Ako sa ti dobre pracuje v tíme:</strong></p>
+          <ul>
+            <li>Keď ľudia pôsobia uvoľnene, usmievajú sa a nepôsobia chladne.</li>
+            <li>Keď prejavy podpory nie sú len formálne, ale aj neverbálne – gesto, pohľad, úsmev.</li>
+            <li>Keď sa v tíme cítíš fyzicky prijatý/á, nie „na dištanc“.</li>
+          </ul>
+        `
+      }
+    };
+
+    document.getElementById("loveLanguagesForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const formData = new FormData(form);
+
+      // Skontrolujeme, či sú vyplnené všetky otázky
+      for (let i = 1; i <= 10; i++) {
+        if (!formData.get("q" + i)) {
+          alert("Prosím, odpovedz na všetky otázky.");
+          return;
+        }
+      }
+
+      const scores = {
+        words: 0,
+        time: 0,
+        gifts: 0,
+        service: 0,
+        touch: 0
+      };
+
+      for (let [key, value] of formData.entries()) {
+        if (scores[value] !== undefined) {
+          scores[value] += 1;
+        }
+      }
+
+      // Zistíme jazyk s najvyšším skóre
+      let maxScore = -1;
+      let topLanguages = [];
+
+      for (let lang in scores) {
+        if (scores[lang] > maxScore) {
+          maxScore = scores[lang];
+          topLanguages = [lang];
+        } else if (scores[lang] === maxScore) {
+          topLanguages.push(lang);
+        }
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+
+      if (topLanguages.length === 1) {
+        const lang = topLanguages[0];
+        resultDiv.innerHTML = `
+          <h2>Tvoj tímový komunikačný jazyk</h2>
+          <p><strong>${languageInfo[lang].name}</strong></p>
+          ${languageInfo[lang].description}
+          <p class="small">
+            Tento výsledok ber ako pomôcku: má ti ukázať, <strong>čo potrebuješ, aby sa ti v tíme pracovalo príjemne</strong>. 
+            Nie je to nálepka navždy, skôr pozvánka k diskusii a lepšiemu pochopeniu seba a ostatných.
+          </p>
+        `;
+      } else {
+        const names = topLanguages.map(l => languageInfo[l].name).join(", ");
+        let descriptions = topLanguages.map(l => `<p><strong>${languageInfo[l].name}</strong></p>${languageInfo[l].description}`).join("<hr>");
+
+        resultDiv.innerHTML = `
+          <h2>Tvoje dominantné tímové komunikačné jazyky</h2>
+          <p>Vyšli ti viaceré jazyky s podobnou silou: <strong>${names}</strong>.</p>
+          ${descriptions}
+          <p class="small">
+            Je úplne v poriadku, ak máš silnejších viac „jazykov“. Dôležité je, že ti to pomôže lepšie pomenovať, 
+            <strong>čo od tímu potrebuješ</strong> a ako sa ti spolupracuje najpríjemnejšie.
+          </p>
+        `;
+      }
+
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
